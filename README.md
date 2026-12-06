@@ -2,27 +2,6 @@
 
 A high-end, 1:1 replica of the Codarox design system built with **React 19**, **Three.js (WebGL GLSL Shaders)**, **TypeScript**, and **Vite**. Strictly tailored to Jaydeep Deore's authentic credentials, achievements, and engineering projects.
 
----
-
-## ⚡ Single Command Run (१ कमांडवर रन करा)
-
-टर्मिनलमध्ये खालीलपैकी कोणतीही **१ कमांड** टाका, सर्व्हर सुरू होईल आणि ब्राउझर **आपोआप ओपन होईल**:
-
-```bash
-npm start
-```
-*किंवा*
-```bash
-npm run dev
-```
-*किंवा Windows वर थेट:*
-```cmd
-.\run.bat
-```
-*(किंवा `run.bat` फाइलवर थेट डबल-क्लिक करा)*
-
----
-
 ## 🌟 Key Features
 
 1. **Split-Door White Page Loader** — Split sliding doors that reveal the site upon asset load.
