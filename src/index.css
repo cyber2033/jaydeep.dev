@@ -24,8 +24,32 @@ html {
 
 /* Active navigation link indicator */
 header a.is-active {
-  color: #000;
-  font-weight: 500;
+  color: #121317 !important;
+  background: rgba(18, 19, 23, 0.08) !important;
+  font-weight: 600 !important;
+}
+
+/* Credentials cards inherit the same Codarox surface card treatment as FAQ items */
+#credentials .faq-item {
+  border: 1px solid var(--theme-outline-variant);
+  border-radius: 22px;
+  background: var(--theme-surface-surface-container);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out-cubic), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#credentials .faq-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--theme-outline);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+}
+
+/* Keep back-to-top button circular on all viewports */
+@media not (min-width: 768px) {
+  .back-to-top {
+    width: 2.8rem !important;
+    height: 2.8rem !important;
+  }
 }
 
 /* Quality Dashboard Target Counter animation */

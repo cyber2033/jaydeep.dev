@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { Project } from '../../data/projects'
 
 interface CaseStudyModalProps {
@@ -6,6 +7,22 @@ interface CaseStudyModalProps {
 }
 
 export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
+  useEffect(() => {
+    if (!project) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [project, onClose])
+
   if (!project) return null
 
   return (
@@ -60,6 +77,15 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         <p style={{ fontSize: '1rem', color: '#45474D', margin: '0 0 1.5rem 0', fontWeight: 500 }}>
           {project.category}
         </p>
+
+        {/* Project Showcase Image */}
+        <div style={{ borderRadius: '1.2rem', overflow: 'hidden', border: '1px solid rgba(33,34,38,0.08)', marginBottom: '1.5rem', background: '#0e1015', aspectRatio: '16 / 9' }}>
+          <img
+            src={project.image}
+            alt={project.title}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+        </div>
 
         {/* Lead overview */}
         <div style={{ padding: '1.5rem', background: '#F8F9FC', borderRadius: '1.2rem', border: '1px solid rgba(33,34,38,0.06)', marginBottom: '2rem' }}>
@@ -168,7 +194,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               className="button"
               style={{ textDecoration: 'none' }}
             >
-              <span>View Repository</span>
+              <span>GitHub</span>
               <span className="material-symbols-outlined">open_in_new</span>
             </a>
           )}

@@ -5,44 +5,45 @@ interface ExactFeaturedProps {
 }
 
 export function ExactFeatured({ onOpenCaseStudy }: ExactFeaturedProps) {
-  const medbook = PROJECTS.find((p) => p.id === 'medbook') || PROJECTS[1]
+  const vellum = PROJECTS.find((p) => p.id === 'vellum') || PROJECTS[0]
 
   return (
     <div className="featured-project">
       <div className="featured-project-content">
-        <p className="project-eyebrow">Main project</p>
+        <p className="project-eyebrow">Main project &bull; Dec 2026</p>
         <div className="project-badges">
-          <span>Co-Inventor</span>
-          <span className="project-badge-link">Healthcare AI Research</span>
+          <span>Offline-First AI</span>
+          <span className="project-badge-link">RAG &amp; NLP Engine</span>
         </div>
 
-        <h3>MedBook</h3>
+        <h3>VELLUM</h3>
         <p>
-          An interpretable AI-based healthcare decision support pipeline for automated symptom extraction,
-          multi-label disease prediction, priority triage classification, cost estimation, and hospital
-          recommendation with sub-20ms inference latency.
+          An offline-first AI study and NLP evaluation engine built with FastAPI and SQLite — processing PDFs,
+          DOCX files, and YouTube transcripts via a SentenceTransformers + FAISS RAG pipeline (12.69 ms query latency),
+          Map-Reduce T5 summarization, PyTorch diagnostics, and 30 automated pytest test cases.
         </p>
 
         <div className="project-tech">
           <span>Python</span>
-          <span>XGBoost</span>
-          <span>SHAP Values</span>
-          <span>Scikit-learn</span>
-          <span>NLP</span>
           <span>FastAPI</span>
+          <span>PyTorch</span>
+          <span>Hugging Face (T5)</span>
+          <span>SentenceTransformers</span>
+          <span>FAISS</span>
+          <span>SQLite</span>
         </div>
 
         <div className="project-links">
           <button
-            onClick={() => onOpenCaseStudy(medbook)}
+            onClick={() => onOpenCaseStudy(vellum)}
             className="project-link"
             type="button"
           >
             View Case Study
           </button>
-          {medbook.githubUrl && (
+          {vellum.githubUrl && (
             <a
-              href={medbook.githubUrl}
+              href={vellum.githubUrl}
               className="project-link project-link-secondary"
               target="_blank"
               rel="noopener noreferrer"
@@ -53,38 +54,48 @@ export function ExactFeatured({ onOpenCaseStudy }: ExactFeaturedProps) {
         </div>
       </div>
 
-      <div className="featured-project-visual" style={{ background: '#121317', padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div style={{ color: '#fff', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.75rem', marginBottom: '1.25rem' }}>
-            <span style={{ color: '#8cecff' }}>MEDBOOK TELEMETRY ENGINE</span>
-            <span style={{ color: '#34c759' }}>ACTIVE &bull; &lt;20MS</span>
-          </div>
-
-          <div style={{ marginBottom: '1rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#b2bbc5', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
-              <span>Multi-Label Prediction Confidence</span>
-              <span style={{ color: '#8cecff' }}>98.4%</span>
-            </div>
-            <div style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '999px', overflow: 'hidden' }}>
-              <div style={{ width: '98%', height: '100%', background: '#8cecff', borderRadius: '999px' }} />
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.25rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#b2bbc5', fontSize: '0.75rem', marginBottom: '0.35rem' }}>
-              <span>SHAP Feature Attribution Waterfall</span>
-              <span style={{ color: '#34c759' }}>+0.52 impact</span>
-            </div>
-            <div style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '999px', overflow: 'hidden' }}>
-              <div style={{ width: '88%', height: '100%', background: '#34c759', borderRadius: '999px' }} />
-            </div>
-          </div>
-
-          <div style={{ background: '#0a0a0d', padding: '1rem', borderRadius: '0.75rem', border: '1px solid rgba(255,255,255,0.05)', fontSize: '0.78rem', color: '#b7bfd9' }}>
-            <span style={{ color: '#6f7278' }}>// Clinical Triage Allocation</span><br />
-            &gt; Priority: TIER_1_URGENT<br />
-            &gt; Model: XGBoost + SHAP TreeExplainer (14.2ms)
-          </div>
+      <div
+        className="featured-project-visual"
+        style={{
+          position: 'relative',
+          background: '#0e1015',
+          borderRadius: '1.5rem',
+          overflow: 'hidden',
+          minHeight: '340px',
+        }}
+      >
+        <img
+          src={vellum.image}
+          alt={vellum.title}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: 'block',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            insetInline: '1rem',
+            bottom: '1rem',
+            padding: '0.85rem 1rem',
+            borderRadius: '1rem',
+            background: 'rgba(14, 16, 21, 0.82)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            border: '1px solid rgba(255, 255, 255, 0.12)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.5rem',
+            fontFamily: 'JetBrains Mono, monospace',
+            fontSize: '0.75rem',
+          }}
+        >
+          <span style={{ color: '#8cecff', fontWeight: 600 }}>VELLUM RAG &bull; 12.69 ms</span>
+          <span style={{ color: '#34c759', fontWeight: 600 }}>30/30 PYTEST PASSED</span>
         </div>
       </div>
     </div>

@@ -2,16 +2,16 @@ import { ExactWaveCanvas } from '../Canvas/ExactWaveCanvas'
 
 export function ExactFooter() {
   const techStack = [
-    'Three.js',
-    'WebGL',
-    'TypeScript',
-    'React 19',
-    'Python',
+    'PyTorch',
     'FastAPI',
-    'XGBoost',
-    'SHAP',
-    'Vite',
-    'Git',
+    'ONNX Runtime',
+    'FAISS',
+    'YOLO',
+    'TensorFlow',
+    'C++17',
+    'React 19',
+    'Three.js',
+    'TypeScript',
   ]
 
   return (
@@ -35,16 +35,16 @@ export function ExactFooter() {
         </h2>
 
         <p className="footer-text">
-          Engineering intelligent systems through deep learning architectures, explainable AI,
-          real-time 3D graphics, and full-stack software with an uncompromising focus on performance,
-          accessibility and clean engineering.
+          Engineering offline-first RAG platforms, real-time CPU computer vision pipelines,
+          edge AI systems, and Modern C++17 software with a relentless focus on speed,
+          reliability, and clean engineering.
         </p>
 
         <div className="footer-social" aria-label="Social links">
           <a href="https://github.com/cyber2033" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/jaydeep-deore-14ba96320/" target="_blank" rel="noopener noreferrer">
+          <a href="https://linkedin.com/in/jaydeep-deore" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
           <a href="mailto:jaydeepdeore85@gmail.com">

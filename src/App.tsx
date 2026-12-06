@@ -49,7 +49,7 @@ export default function App() {
         {/* 06. About Section with Lead, Stats, and Portrait */}
         <ExactAbout />
 
-        {/* 07. Featured Work (MedBook Flagship System) */}
+        {/* 07. Featured Work (VELLUM Local-First RAG & NLP Engine) */}
         <section id="projects">
           <div className="section-header">
             <p className="section-label">Featured work</p>
@@ -58,8 +58,8 @@ export default function App() {
               <span>purpose and precision.</span>
             </h2>
             <p className="intro">
-              A selection of machine learning pipelines, edge computer vision systems, and systems-level tools
-              built with a focus on real-world reliability, performance, and mathematical rigor.
+              A selection of offline-first RAG engines, real-time CPU computer vision pipelines, edge agritech
+              models, and Modern C++17 systems built for measurable speed and reliability.
             </p>
           </div>
 
@@ -69,16 +69,16 @@ export default function App() {
         {/* 08. Engineering Quality (100/100 Google Lighthouse Dashboard) */}
         <ExactQuality />
 
-        {/* 09. Engineering Lab (Dynamic Memory Visualizer / 60 FPS HTML5 Canvas Demo) */}
+        {/* 09. Engineering Lab (Smart Finance Manager C++17 / 60 FPS Canvas Demo) */}
         <ExactLab onOpenCaseStudy={handleOpenCaseStudy} />
 
-        {/* 10. Selected Projects (01..04 Alternating Cards with Big Numbers) */}
+        {/* 10. Selected Projects (01..04 Cards with Big Numbers) */}
         <ExactExpertise onOpenCaseStudy={handleOpenCaseStudy} />
 
         {/* 11. Technology Stack (01..05 Stack Rows with Pills) */}
         <ExactStack />
 
-        {/* 12. Foundations & Credentials (Education, HackerRank #1, Hackathons, Certifications) */}
+        {/* 12. Foundations & Credentials (Education, Training, Volunteering, Competitive & Certifications) */}
         <ExactCredentials />
 
         {/* 13. Frequently Asked Questions Accordion */}

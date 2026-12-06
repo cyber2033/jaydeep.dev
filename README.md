@@ -32,9 +32,9 @@ npm run dev
 5. **3-Digit Numeric Scroll Indicator (`000` to `100`)** — Fixed right-edge indicator with automatic dark mode switching.
 6. **Circular Progress Back-To-Top** — Dynamic SVG stroke-dashoffset tracking scroll position.
 7. **Lighthouse Quality Dashboard** — Live animated counter easing from 0 to 100 for Performance, Accessibility, Best Practices, and SEO.
-8. **Engineering Lab (Dynamic Memory Visualizer)** — Live 60 FPS Canvas heap memory simulator with dynamic block allocation and coalescing.
+8. **Engineering Lab (Smart Finance Manager — C++17)** — Live 60 FPS Canvas visualization of custom Linked Lists and in-place O(N log N) Merge Sort.
 9. **Quick Contact Card & Form** — Interactive message form and direct mailto / telephone links.
-10. **CV Verified** — Lovely Professional University (CGPA 7.8), HackerRank #1 in C Domain, 200+ LeetCode, MedBook XAI, Smart Krishi AI SIH 2025, EduGenie RAG.
+10. **CV Verified** — Lovely Professional University (B.Tech CSE AI & ML, CGPA 6.0), 5-Star Gold Badge in HackerRank C (620/620), 200+ LeetCode, VELLUM RAG & NLP, KORA PPE Vision, Smart Krishi AI (SIH 2026).
 11. **Moody Monochrome Portrait** — High-fashion black-and-white editorial portrait in the About Me section.
 
 ---

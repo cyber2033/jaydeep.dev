@@ -1,23 +1,70 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ExactWaveCanvas } from '../Canvas/ExactWaveCanvas'
+import { Toast } from '../UI/Toast'
 
 export function ExactContact() {
   const email = 'jaydeepdeore85@gmail.com'
   const phone = '+91 9021119250'
 
   const [form, setForm] = useState({ name: '', senderEmail: '', message: '' })
+  const [sending, setSending] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [toastMsg, setToastMsg] = useState<string | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!toastMsg) return
+    const timer = setTimeout(() => setToastMsg(null), 3200)
+    return () => clearTimeout(timer)
+  }, [toastMsg])
+
+  const copyValue = async (value: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setToastMsg(`${label} copied to clipboard`)
+    } catch {
+      setToastMsg(`Copy failed — ${value}`)
+    }
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.name || !form.senderEmail || !form.message) return
+    if (!form.name.trim() || !form.senderEmail.trim() || !form.message.trim() || sending) return
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`)
-    const body = encodeURIComponent(
-      `Hi Jaydeep,\n\nName: ${form.name}\nEmail: ${form.senderEmail}\n\nMessage:\n${form.message}\n`
-    )
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
-    setSubmitted(true)
+    setSending(true)
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.senderEmail.trim(),
+          message: form.message.trim(),
+          _subject: `Portfolio Inquiry from ${form.name.trim()}`,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`)
+      }
+
+      setSubmitted(true)
+      setForm({ name: '', senderEmail: '', message: '' })
+      setToastMsg('Message sent directly to Jaydeep!')
+    } catch {
+      // Fallback to default mail client if offline or blocked
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`)
+      const body = encodeURIComponent(
+        `Hi Jaydeep,\n\nName: ${form.name}\nEmail: ${form.senderEmail}\n\nMessage:\n${form.message}\n`
+      )
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+      setSubmitted(true)
+      setToastMsg('Opening your mail app as fallback...')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -42,7 +89,7 @@ export function ExactContact() {
           </h2>
 
           <p className="contact-intro">
-            Have a machine learning project, AI decision support system, edge vision pipeline, or full-stack software
+            Have an offline-first AI system, RAG pipeline, real-time computer vision engine, or full-stack software
             collaboration in mind? Drop a message below or reach out directly.
           </p>
 
@@ -147,16 +194,18 @@ export function ExactContact() {
 
               <button
                 type="submit"
+                disabled={sending}
                 style={{
                   width: '100%',
                   padding: '0.85rem 1.25rem',
                   borderRadius: '999px',
-                  background: '#ffffff',
-                  color: '#121317',
+                  background: submitted ? '#34c759' : '#ffffff',
+                  color: submitted ? '#ffffff' : '#121317',
                   fontWeight: 600,
                   fontSize: '0.9rem',
                   border: 'none',
-                  cursor: 'pointer',
+                  cursor: sending ? 'wait' : 'pointer',
+                  opacity: sending ? 0.75 : 1,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -164,8 +213,10 @@ export function ExactContact() {
                   transition: 'background 0.2s ease, transform 0.2s ease',
                 }}
               >
-                <span>{submitted ? 'Message Ready (Opening Mail)' : 'Send message'}</span>
-                <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>arrow_forward</span>
+                <span>{sending ? 'Sending...' : submitted ? 'Message Sent!' : 'Send message'}</span>
+                <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>
+                  {submitted ? 'check_circle' : 'arrow_forward'}
+                </span>
               </button>
             </form>
 
@@ -191,43 +242,99 @@ export function ExactContact() {
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-                  <a
-                    href={`mailto:${email}`}
+                  <div
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '0.75rem',
-                      color: '#ffffff',
-                      textDecoration: 'none',
-                      fontSize: '0.9rem',
-                      padding: '0.6rem 0.8rem',
+                      justifyContent: 'space-between',
+                      gap: '0.5rem',
+                      padding: '0.5rem 0.65rem 0.5rem 0.8rem',
                       background: 'rgba(255,255,255,0.06)',
                       borderRadius: '0.75rem',
                       border: '1px solid rgba(255,255,255,0.1)',
                     }}
                   >
-                    <span className="material-symbols-outlined" style={{ color: '#8cecff', fontSize: '1.2rem' }}>mail</span>
-                    <span>{email}</span>
-                  </a>
+                    <a
+                      href={`mailto:${email}`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                        color: '#ffffff',
+                        textDecoration: 'none',
+                        fontSize: '0.9rem',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      <span className="material-symbols-outlined" style={{ color: '#8cecff', fontSize: '1.2rem' }}>mail</span>
+                      <span>{email}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copyValue(email, 'Email')}
+                      aria-label="Copy email address"
+                      style={{
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.14)',
+                        color: '#cdd4dc',
+                        borderRadius: '0.5rem',
+                        padding: '0.3rem 0.55rem',
+                        fontSize: '0.72rem',
+                        fontFamily: 'JetBrains Mono, monospace',
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      Copy
+                    </button>
+                  </div>
 
-                  <a
-                    href={`tel:${phone}`}
+                  <div
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '0.75rem',
-                      color: '#ffffff',
-                      textDecoration: 'none',
-                      fontSize: '0.9rem',
-                      padding: '0.6rem 0.8rem',
+                      justifyContent: 'space-between',
+                      gap: '0.5rem',
+                      padding: '0.5rem 0.65rem 0.5rem 0.8rem',
                       background: 'rgba(255,255,255,0.06)',
                       borderRadius: '0.75rem',
                       border: '1px solid rgba(255,255,255,0.1)',
                     }}
                   >
-                    <span className="material-symbols-outlined" style={{ color: '#34c759', fontSize: '1.2rem' }}>call</span>
-                    <span>{phone}</span>
-                  </a>
+                    <a
+                      href={`tel:${phone}`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                        color: '#ffffff',
+                        textDecoration: 'none',
+                        fontSize: '0.9rem',
+                      }}
+                    >
+                      <span className="material-symbols-outlined" style={{ color: '#34c759', fontSize: '1.2rem' }}>call</span>
+                      <span>{phone}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copyValue(phone, 'Phone number')}
+                      aria-label="Copy phone number"
+                      style={{
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.14)',
+                        color: '#cdd4dc',
+                        borderRadius: '0.5rem',
+                        padding: '0.3rem 0.55rem',
+                        fontSize: '0.72rem',
+                        fontFamily: 'JetBrains Mono, monospace',
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      Copy
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -248,7 +355,7 @@ export function ExactContact() {
                   </a>
 
                   <a
-                    href="https://www.linkedin.com/in/jaydeep-deore-14ba96320/"
+                    href="https://linkedin.com/in/jaydeep-deore"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-button secondary"
@@ -272,6 +379,7 @@ export function ExactContact() {
             </div>
           </div>
         </div>
+        <Toast message={toastMsg} />
       </div>
     </section>
   )

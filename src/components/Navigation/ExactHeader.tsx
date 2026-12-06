@@ -3,18 +3,34 @@ import { useState, useEffect } from 'react'
 export function ExactHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [activeSection, setActiveSection] = useState<string>('')
 
   useEffect(() => {
     let lastScroll = window.scrollY
+    const sectionIds = ['about', 'projects', 'skills', 'credentials', 'faq', 'contact']
+
     const handleScroll = () => {
       const currentScroll = window.scrollY
       if (!menuOpen) {
         setHidden(currentScroll > lastScroll && currentScroll > 80)
       }
       lastScroll = currentScroll
+
+      let current = ''
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el) {
+          const rect = el.getBoundingClientRect()
+          if (rect.top <= 160 && rect.bottom >= 120) {
+            current = `#${id}`
+          }
+        }
+      }
+      setActiveSection(current)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
   }, [menuOpen])
 
@@ -123,32 +139,56 @@ export function ExactHeader() {
         <nav aria-label="Main navigation">
           <ul>
             <li>
-              <a href="#about" onClick={(e) => handleNavClick(e, '#about')}>
+              <a
+                href="#about"
+                className={activeSection === '#about' ? 'is-active' : undefined}
+                onClick={(e) => handleNavClick(e, '#about')}
+              >
                 About
               </a>
             </li>
             <li>
-              <a href="#projects" onClick={(e) => handleNavClick(e, '#projects')}>
+              <a
+                href="#projects"
+                className={activeSection === '#projects' ? 'is-active' : undefined}
+                onClick={(e) => handleNavClick(e, '#projects')}
+              >
                 Projects
               </a>
             </li>
             <li>
-              <a href="#skills" onClick={(e) => handleNavClick(e, '#skills')}>
+              <a
+                href="#skills"
+                className={activeSection === '#skills' ? 'is-active' : undefined}
+                onClick={(e) => handleNavClick(e, '#skills')}
+              >
                 Technologies
               </a>
             </li>
             <li>
-              <a href="#credentials" onClick={(e) => handleNavClick(e, '#credentials')}>
-                Education
+              <a
+                href="#credentials"
+                className={activeSection === '#credentials' ? 'is-active' : undefined}
+                onClick={(e) => handleNavClick(e, '#credentials')}
+              >
+                Credentials
               </a>
             </li>
             <li>
-              <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')}>
+              <a
+                href="#faq"
+                className={activeSection === '#faq' ? 'is-active' : undefined}
+                onClick={(e) => handleNavClick(e, '#faq')}
+              >
                 FAQ
               </a>
             </li>
             <li>
-              <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')}>
+              <a
+                href="#contact"
+                className={activeSection === '#contact' ? 'is-active' : undefined}
+                onClick={(e) => handleNavClick(e, '#contact')}
+              >
                 Contact
               </a>
             </li>

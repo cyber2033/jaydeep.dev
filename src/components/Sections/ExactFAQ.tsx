@@ -6,23 +6,23 @@ export function ExactFAQ() {
   const faqs = [
     {
       q: 'What types of machine learning and software systems do you build?',
-      a: 'I specialize in production-grade AI/ML pipelines, multimodal RAG systems, Explainable AI models (such as tree-based SHAP classifiers), edge computer vision (quantized for offline mobile inference), and interactive 3D browser telemetry built with Three.js and WebGL.',
+      a: 'I specialize in offline-first RAG platforms and NLP evaluation engines (FastAPI, SentenceTransformers, FAISS, T5), real-time CPU computer vision pipelines (YOLO, ONNX Runtime, ByteTrack), edge agritech models (TensorFlow Lite), and Modern C++17 systems software.',
     },
     {
-      q: 'How do you address the "black box" problem in clinical or critical AI?',
-      a: 'I implement Explainable AI (XAI) frameworks like SHAP (SHapley Additive exPlanations) and local feature attribution. This ensures that every prediction exposes exact per-feature contributions and waterfall drivers, giving human domain experts verifiable rationale rather than opaque confidence scores.',
+      q: 'How do you achieve real-time computer vision on CPU-only hardware?',
+      a: 'In KORA, I trained an Ultralytics YOLO pipeline across 2,719 images (89.86% Precision, 90.66% mAP@0.50) and exported it to ONNX Runtime with ByteTrack tracking — sustaining 26–31 FPS on standard CPU webcams with local Flask and SQLite logging.',
     },
     {
-      q: 'Can you deliver full-stack systems from scratch?',
-      a: 'Yes. From mathematical formulation and model training in PyTorch/TensorFlow to backend asynchronous API architecture with FastAPI/Docker, vector database indexing with ChromaDB, and responsive high-performance frontends in React/TypeScript.',
+      q: 'Why build offline-first AI systems like VELLUM and Smart Krishi AI?',
+      a: 'Cloud dependencies break in rural fields, study environments, and privacy-sensitive workflows. Combining local vector stores (FAISS + SQLite in VELLUM at 12.69 ms query latency) with quantized TensorFlow Lite models keeps inference fast, private, and reliable without constant internet.',
     },
     {
-      q: 'Why combine 3D graphics (Three.js/WebGL) with AI engineering?',
-      a: 'Complex machine learning models operate in high-dimensional vector spaces that are difficult to interpret using static 2D charts alone. Browser-native WebGL allows operators to interact directly with volumetric scans, 3D latent manifolds, and real-time telemetry at 60 FPS without installing local client software.',
+      q: 'How do you combine systems programming with AI engineering?',
+      a: 'Beyond Python and PyTorch, I write Modern C++17 and C from scratch — including a custom Winsock2 HTTP server, Linked Lists, and in-place O(N log N) Merge Sort in Smart Finance Manager, backed by 200+ LeetCode problems and a 5-Star Gold Badge (620/620) in HackerRank C.',
     },
     {
-      q: 'How do you approach real-time performance and edge optimization?',
-      a: 'Performance is engineered at every layer: quantization of deep neural networks (using TensorFlow Lite and ONNX Runtime) for zero-latency offline edge inference, instanced WebGL rendering to eliminate CPU-GPU bottlenecking, and asynchronous non-blocking event loops for backend APIs.',
+      q: 'How do you verify reliability before shipping?',
+      a: 'With reproducible benchmarks and automated testing: 30 automated pytest test cases in VELLUM, quantitative precision and mAP@0.50 validation across 2,719 images in KORA, and strict algorithmic complexity bounds in C++17.',
     },
   ]
 
@@ -41,8 +41,8 @@ export function ExactFAQ() {
         </h2>
 
         <p className="intro">
-          Everything from architecture and development workflows to model explainability
-          and AI integration.
+          Everything from offline-first RAG pipelines and ONNX edge vision
+          to Modern C++17 engineering and automated testing.
         </p>
       </div>
 
