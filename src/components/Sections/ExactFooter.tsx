@@ -1,5 +1,7 @@
 import { ExactWaveCanvas } from '../Canvas/ExactWaveCanvas'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export function ExactFooter() {
   const techStack = [
     'PyTorch',
@@ -66,7 +68,7 @@ export function ExactFooter() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Jaydeep Deore. All rights reserved.</span>
+          <span>&copy; {CURRENT_YEAR} Jaydeep Deore. All rights reserved.</span>
         </div>
       </div>
     </footer>

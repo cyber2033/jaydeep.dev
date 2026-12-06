@@ -164,7 +164,3 @@ export const PROJECTS: Project[] = [
     ],
   },
 ]
-
-export function getProject(id: string) {
-  return PROJECTS.find((p) => p.id === id)
-}

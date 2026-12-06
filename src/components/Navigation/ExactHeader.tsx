@@ -80,9 +80,6 @@ export function ExactHeader() {
         >
           <img
             src="/jaydeep-portrait.png"
-            onError={(e) => {
-              ;(e.target as HTMLImageElement).src = '/portfolio.png'
-            }}
             alt="Jaydeep Deore"
             style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }}
           />

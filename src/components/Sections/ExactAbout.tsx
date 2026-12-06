@@ -91,9 +91,6 @@ export function ExactAbout() {
           <div style={{ position: 'relative', width: '100%', borderRadius: '18px', overflow: 'hidden', border: '1px solid rgba(255, 255, 255, 0.12)', boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)' }}>
             <img
               src="/jaydeep-portrait.png"
-              onError={(e) => {
-                ;(e.target as HTMLImageElement).src = '/portfolio.png'
-              }}
               alt="Jaydeep Deore"
               className="about-image"
               width="800"
